@@ -1,0 +1,60 @@
+     {/* BUTTERFLY ANIMATION LOGO - FLOAT EFFECT */}
+      <motion.div
+        key={scrollKey}
+        className="absolute top-0 left-1/2 -translate-x-1/2 z-0 pointer-events-none"
+        initial={{ x: 0, y: -50, opacity: 1, scale: 0.8 }}
+        animate={{
+          x: [0, 60, -80, 40, -20, 0], // Organic Drift (Not geometric)
+          y: [0, 150, 400, 650, 850, 950], // Natural descent
+          rotate: [0, 5, -8, 4, -2, 0], // Subtle wind banking
+        }}
+        transition={{
+          duration: 22, // Slower, more majestic
+          ease: "easeInOut", // Biological easing
+          repeat: 0
+        }}
+      >
+        <div className="relative">
+          <img
+            src="/intelous-main-logo-animation.png"
+            alt="Floating Logo"
+            className="w-10 h-auto drop-shadow-2xl relative z-10"
+          />
+
+          {/* Fairy Dust / Star Particles */}
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              className={`absolute rounded-full mix-blend-screen bg-white`}
+              style={{
+                width: Math.random() * 4 + 2 + "px",
+                height: Math.random() * 4 + 2 + "px",
+                top: "50%",
+                left: "50%",
+                filter: "blur(0.5px)",
+                boxShadow: "0 0 4px rgba(255, 255, 255, 0.8)",
+              }}
+              animate={{
+                x: [
+                  Math.random() * 40 - 20,
+                  Math.random() * 60 - 30,
+                  Math.random() * 40 - 20
+                ],
+                y: [
+                  Math.random() * 40 - 20,
+                  Math.random() * 60 - 30,
+                  Math.random() * 40 - 20
+                ],
+                opacity: [0, 0.8, 0],
+                scale: [0, 1.2, 0]
+              }}
+              transition={{
+                duration: 2 + Math.random() * 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: Math.random() * 2,
+              }}
+            />
+          ))}
+        </div>
+      </motion.div>
